@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template
 from backend.config import Config, TEMPLATE_DIR, STATIC_DIR
 from backend.routes.auth import auth_bp
@@ -11,6 +12,7 @@ def create_app():
         template_folder=str(TEMPLATE_DIR),
         static_folder=str(STATIC_DIR),
     )
+
     app.secret_key = Config.SECRET_KEY
 
     app.register_blueprint(auth_bp)
@@ -22,7 +24,11 @@ def create_app():
         return (
             render_template(
                 'error.html',
-                message='A server/database error occurred. Check that MariaDB is running and schema.sql has been imported.',
+                message=(
+                    'A server/database error occurred. '
+                    'Check the Supabase PostgreSQL connection '
+                    'and database configuration.'
+                ),
             ),
             500,
         )

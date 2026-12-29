@@ -1,66 +1,133 @@
+
+import re
+import psycopg2
+from psycopg2 import pool
+from psycopg2.extras import RealDictCursor
 from flask import session
-from mysql.connector import pooling
 from backend.config import Config
+
 
 _pool = None
 
 
+PRIMARY_KEYS = {
+    'users': 'user_id',
+    'network_measurements': 'measurement_id',
+    'anomaly_alerts': 'alert_id',
+    'student_reports': 'report_id',
+    'report_correlations': 'correlation_id',
+    'audit_logs': 'log_id',
+}
+
+
 def get_pool():
     global _pool
+
     if _pool is None:
-        _pool = pooling.MySQLConnectionPool(
-            pool_name=Config.DB_POOL_NAME,
-            pool_size=Config.DB_POOL_SIZE,
-            host=Config.DB_HOST,
-            port=Config.DB_PORT,
-            user=Config.DB_USER,
-            password=Config.DB_PASSWORD,
-            database=Config.DB_NAME,
-            autocommit=False,
+        if not Config.DATABASE_URL:
+            raise RuntimeError(
+                'DATABASE_URL is not configured.'
+            )
+
+        _pool = pool.ThreadedConnectionPool(
+            1,
+            Config.DB_POOL_SIZE,
+            dsn=Config.DATABASE_URL
         )
+
     return _pool
 
 
 def get_db_connection():
-    return get_pool().get_connection()
+    return get_pool().getconn()
+
+
+def release_db_connection(conn):
+    if conn:
+        get_pool().putconn(conn)
 
 
 def query_all(sql, params=()):
     conn = get_db_connection()
-    cur = conn.cursor(dictionary=True)
+
     try:
-        cur.execute(sql, params)
-        return cur.fetchall()
+        with conn.cursor(
+            cursor_factory=RealDictCursor
+        ) as cur:
+            cur.execute(sql, params)
+            return cur.fetchall()
+
     finally:
-        cur.close()
-        conn.close()
+        conn.rollback()
+        release_db_connection(conn)
 
 
 def query_one(sql, params=()):
     rows = query_all(sql, params)
+
     return rows[0] if rows else None
 
 
 def execute(sql, params=()):
     conn = get_db_connection()
-    cur = conn.cursor()
+
     try:
-        cur.execute(sql, params)
+        match = re.match(
+            r'\s*INSERT\s+INTO\s+([a-zA-Z_]+)',
+            sql,
+            re.IGNORECASE
+        )
+
+        table = match.group(1).lower() if match else None
+        primary_key = PRIMARY_KEYS.get(table)
+
+        if (
+            primary_key
+            and 'RETURNING' not in sql.upper()
+        ):
+            sql = (
+                sql.rstrip().rstrip(';')
+                + f' RETURNING {primary_key}'
+            )
+
+        with conn.cursor(
+            cursor_factory=RealDictCursor
+        ) as cur:
+            cur.execute(sql, params)
+
+            result = (
+                cur.fetchone()
+                if primary_key
+                else None
+            )
+
         conn.commit()
-        return cur.lastrowid
+
+        if result:
+            return result[primary_key]
+
+        return None
+
     except Exception:
         conn.rollback()
         raise
+
     finally:
-        cur.close()
-        conn.close()
+        release_db_connection(conn)
 
 
 def log_action(action, details=''):
     try:
         execute(
-            'INSERT INTO audit_logs(user_id, action, details) VALUES (%s,%s,%s)',
-            (session.get('user_id'), action, details[:250]),
+            '''INSERT INTO audit_logs
+            (user_id, action, details)
+            VALUES (%s, %s, %s)''',
+            (
+                session.get('user_id'),
+                action,
+                details[:250]
+            ),
         )
+
     except Exception:
         pass
