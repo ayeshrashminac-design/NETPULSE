@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Admin Dashboard · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">NETPULSE / Administration</div>
+        <h1>Network <em>Overview</em></h1>
+        <p class="muted">Monitor campus network performance and review reported incidents.</p>
+    </div>
+
+    <div class="actions">
+        <a class="btn primary" href="{{ url_for('admin.measurement') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add Measurement</span>
+        </a>
+    </div>
+</div>
+
+<div class="notice">
+    <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div>
+        <b>Demo Environment</b>
+        <span>All readings are simulated or controlled test data. No university network devices are accessed.</span>
+    </div>
+</div>
+
+<section class="stat-grid" aria-label="Summary metrics">
+    <article class="stat-card">
+        <div class="dashboard-card-top">
+            <span>Network Measurements</span>
+            <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 14l4-4 4 3 5-6"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ stats.measurements }}</strong>
+        <small>Total recorded data points</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="dashboard-card-top">
+            <span>Anomaly Alerts</span>
+            <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ stats.alerts }}</strong>
+        <small>Detected unusual conditions</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="dashboard-card-top">
+            <span>Open Reports</span>
+            <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ stats.reports }}</strong>
+        <small>Pending or investigating issues</small>
+    </article>
+
+    <article class="stat-card">
+        <div class="dashboard-card-top">
+            <span>Report Correlations</span>
+            <span class="dashboard-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+            </span>
+        </div>
+        <strong>{{ stats.correlations }}</strong>
+        <small>Matched report–alert pairs</small>
+    </article>
+</section>
+
+<div class="dashboard-section-heading">
+    <div>
+        <div class="eyebrow">Network Activity</div>
+        <h2>Monitoring Overview</h2>
+    </div>
+    <span class="tag">SIMULATED DATA</span>
+</div>
+
+<div class="two-col dashboard-panels">
+    <section class="panel table-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Recent Measurements</h2>
+                <small>Latest recorded network readings</small>
+            </div>
+            <a class="panel-link" href="{{ url_for('admin.measurements') }}">
+                <span>View all</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </div>
+
+        {% if measurements %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Location</th>
+                            <th>Latency</th>
+                            <th>Packet Loss</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in measurements %}
+                        <tr>
+                            <td class="cell-strong">{{ m.location_label }}</td>
+                            <td class="cell-num">{{ m.latency_ms }} ms</td>
+                            <td class="cell-num">{{ m.packet_loss }}%</td>
+                            <td><span class="tag">{{ m.source_label }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 3v18h18"/>
+                        <path d="M7 14l4-4 4 3 5-6"/>
+                    </svg>
+                </div>
+                <h3>No measurements recorded yet</h3>
+                <p>Add a simulated reading to start monitoring and anomaly detection.</p>
+                <a class="btn btn-outline" href="{{ url_for('admin.measurement') }}">Add First Measurement</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Latest Alerts</h2>
+                <small>Recently detected anomalies</small>
+            </div>
+            <a class="panel-link" href="{{ url_for('admin.alerts') }}">
+                <span>View all</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+        </div>
+
+        {% if alerts %}
+            <div class="feed-list">
+                {% for a in alerts %}
+                <div class="feed-row">
+                    <span class="severity {{ a.severity|lower }}" aria-hidden="true"></span>
+                    <div class="feed-content">
+                        <b>{{ a.anomaly_type }}</b>
+                        <small>{{ a.location_label }} · {{ a.detected_at }}</small>
+                    </div>
+                    {{ status_badge(a.severity) }}
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h3>No anomaly alerts</h3>
+                <p>No anomaly alerts have been generated yet.</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+
+<div class="method-note dashboard-method">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+    </svg>
+    <div>
+        <b>Anomaly Detection Method</b>
+        <p>
+            Each new measurement is evaluated using statistical analysis or configured
+            demonstration thresholds for latency, jitter, packet loss and DNS response time.
+            Unusual values generate alerts with severity levels. These are prototype rules,
+            not universal network standards.
+        </p>
+    </div>
+</div>
+{% endblock %}

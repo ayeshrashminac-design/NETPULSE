@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+{% block title %}Create Account · NETPULSE{% endblock %}
+{% block main_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="register-split">
+
+    <section class="register-visual">
+        <div class="register-visual-content">
+            <div class="register-brand">
+                <span class="register-brand-icon">N</span>
+                NETPULSE
+            </div>
+
+            <div class="register-visual-main">
+                <span class="register-kicker">STUDENT NETWORK PORTAL</span>
+                <h1>Stay connected.<br><em>Stay informed.</em></h1>
+                <p>
+                    Join NETPULSE to report campus connectivity issues
+                    and keep track of your submitted reports.
+                </p>
+
+                <div class="register-feature">
+                    <span class="register-feature-icon">01</span>
+                    <div>
+                        <strong>Report Network Issues</strong>
+                        <small>Share connectivity problems with ease.</small>
+                    </div>
+                </div>
+
+                <div class="register-feature">
+                    <span class="register-feature-icon">02</span>
+                    <div>
+                        <strong>Track Your Reports</strong>
+                        <small>Follow the status of submitted issues.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-visual-footer">
+                CAMPUS NETWORK PERFORMANCE PLATFORM
+            </div>
+        </div>
+
+        <div class="register-decoration register-circle-one"></div>
+        <div class="register-decoration register-circle-two"></div>
+    </section>
+
+    <section class="register-form-side">
+        <div class="register-form-container">
+
+            <div class="register-form-top">
+                <span class="register-step">STUDENT ACCESS / 01</span>
+                <span class="register-top-mark">NETPULSE</span>
+            </div>
+
+            <div class="register-form-heading">
+                <div class="eyebrow">CREATE YOUR ACCOUNT</div>
+                <h2>Get started <em>today.</em></h2>
+                <p>Enter your details to create your student account.</p>
+            </div>
+
+            <form class="register-split-form" method="post">
+
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="full_name"
+                       placeholder="Enter your full name" required>
+
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail" name="email"
+                       placeholder="Enter your email address" required>
+
+                <label for="registerPassword">Password</label>
+                <div class="password-field">
+                    <input type="password" id="registerPassword"
+                           name="password" placeholder="Create a password"
+                           minlength="8" required>
+                    <button type="button" class="password-toggle"
+                            aria-label="Show password">
+                        <svg id="registerEyeIcon" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <small class="register-password-hint">
+                    Use at least 8 characters.
+                </small>
+
+                <button type="submit" class="btn primary register-submit" data-loading-text="Creating account...">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="register-login-link">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Sign in</a>
+            </div>
+
+            <div class="register-form-footer">
+                By creating an account, you can access the NETPULSE student portal.
+            </div>
+
+        </div>
+    </section>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

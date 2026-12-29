@@ -1,0 +1,179 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Sign in · NETPULSE{% endblock %}
+{% block main_class %}page-auth{% endblock %}
+
+{% block content %}
+
+<section class="login-split">
+
+    <!-- LEFT VISUAL PANEL -->
+    <div class="login-visual">
+        <div class="login-visual-content">
+
+            <div class="login-brand">
+                <span class="login-brand-icon">N</span>
+                NETPULSE
+            </div>
+
+            <div class="login-visual-main">
+                <div class="login-kicker">NETWORK INSIGHTS PLATFORM</div>
+
+                <h1>
+                    See the signal.<br>
+                    <em>Understand the issue.</em>
+                </h1>
+
+                <p>
+                    Monitor performance metrics, identify unusual changes,
+                    and connect network alerts with student-reported issues.
+                </p>
+
+                <div class="login-metrics">
+                    <span>LATENCY</span>
+                    <span>JITTER</span>
+                    <span>PACKET LOSS</span>
+                    <span>DNS</span>
+                </div>
+
+                <div class="login-feature">
+                    <span class="login-feature-icon">01</span>
+                    <div>
+                        <strong>Network Performance Monitoring</strong>
+                        <small>Review important network performance metrics.</small>
+                    </div>
+                </div>
+
+                <div class="login-feature">
+                    <span class="login-feature-icon">02</span>
+                    <div>
+                        <strong>Intelligent Anomaly Detection</strong>
+                        <small>Identify unusual changes in recorded readings.</small>
+                    </div>
+                </div>
+
+                <div class="login-feature">
+                    <span class="login-feature-icon">03</span>
+                    <div>
+                        <strong>Incident Analysis</strong>
+                        <small>Connect student reports with related alerts.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-visual-footer">
+                CAMPUS NETWORK PERFORMANCE PLATFORM
+            </div>
+        </div>
+
+        <!-- Decorative network graphic -->
+        <div class="login-network-art">
+            <span class="network-line line-one"></span>
+            <span class="network-line line-two"></span>
+            <span class="network-line line-three"></span>
+            <span class="network-line line-four"></span>
+
+            <span class="network-node node-one"></span>
+            <span class="network-node node-two"></span>
+            <span class="network-node node-three"></span>
+            <span class="network-node node-four"></span>
+            <span class="network-node node-five"></span>
+        </div>
+
+        <div class="login-orbit orbit-one"></div>
+        <div class="login-orbit orbit-two"></div>
+    </div>
+
+    <!-- RIGHT LOGIN FORM -->
+    <div class="login-form-side">
+
+        <div class="login-form-container">
+
+            <div class="login-form-top">
+                <span class="login-step">YOUR ACCOUNT</span>
+                <span class="login-top-mark">NETPULSE</span>
+            </div>
+
+            <div class="login-form-heading">
+                <div class="eyebrow">WELCOME BACK</div>
+                <h2>Sign in to <em>NETPULSE.</em></h2>
+                <p>Enter your details to access your account.</p>
+            </div>
+
+            <form class="login-modern-form" method="post">
+
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-field login-password-field">
+                    <input
+                        type="password"
+                        name="password"
+                        id="loginPassword"
+                        required
+                        placeholder="Enter your password"
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <svg id="eyeIcon"
+                             viewBox="0 0 24 24"
+                             width="21"
+                             height="21"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="btn primary full login-submit" type="submit" data-loading-text="Signing in...">
+                    Sign in <span>→</span>
+                </button>
+
+                <p class="login-register-link">
+                    New student?
+                    <a href="{{ url_for('auth.register') }}">Create an account</a>
+                </p>
+
+                <div class="login-admin-hint">
+                    <span class="login-hint-icon">i</span>
+                    <p>
+                        Admin account is created manually in the database.
+                        See README for setup.
+                    </p>
+                </div>
+
+            </form>
+
+            <div class="login-form-footer">
+                Your network insights, all in one place.
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

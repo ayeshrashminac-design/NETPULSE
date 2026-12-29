@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Student Dashboard · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading student-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">NETPULSE / Student Portal</div>
+        <h1>Hello, <em>{{ session.full_name.split(' ')[0] }}.</em></h1>
+        <p class="muted">Report a connectivity problem and keep track of its progress.</p>
+    </div>
+
+    <div class="actions">
+        <a class="btn primary" href="{{ url_for('student.report_issue') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Report an Issue</span>
+        </a>
+    </div>
+</div>
+
+<div class="student-welcome-note">
+    <div>
+        <strong>Stay Connected with NETPULSE</strong>
+        <p>Experiencing slow internet or connection problems? Submit an issue report so it can be reviewed and matched with monitoring alerts.</p>
+    </div>
+    <div class="banner-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+    </div>
+</div>
+
+<section class="panel table-panel student-report-panel">
+    <div class="panel-head">
+        <div>
+            <div class="eyebrow">Your Activity</div>
+            <h2>Your Issue Reports</h2>
+            <small>View and track your submitted network issues.</small>
+        </div>
+        <span class="tag tabular">{{ reports|length }} Total Report{{ '' if reports|length == 1 else 's' }}</span>
+    </div>
+
+    {% if reports %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reports %}
+                    <tr>
+                        <td class="cell-strong">{{ r.location_label }}</td>
+                        <td>{{ r.category }}</td>
+                        <td class="cell-wrap">{{ r.description }}</td>
+                        <td>{{ status_badge(r.status) }}</td>
+                        <td class="cell-meta">{{ r.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty large">
+            <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+            </div>
+            <h3>No Reports Submitted Yet</h3>
+            <p>When you experience a network issue, submit a report to record the location and symptoms.</p>
+            <a class="btn secondary" href="{{ url_for('student.report_issue') }}">Submit Your First Report</a>
+        </div>
+    {% endif %}
+</section>
+
+<div class="student-footer-note">
+    <span>NETPULSE</span>
+    <p>Helping students report connectivity issues and monitor network performance.</p>
+</div>
+{% endblock %}

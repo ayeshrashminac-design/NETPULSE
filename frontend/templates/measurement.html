@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Measurement · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="narrow wide">
+    <div class="page-heading">
+        <div class="page-heading-copy">
+            <div class="eyebrow">Controlled Data Collection</div>
+            <h1>Add a measurement</h1>
+            <p class="muted">Enter a controlled or simulated reading. This form does not run scans or connect to university network equipment.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div>
+            <b>Simulated Data Only</b>
+            <span>Source is automatically labelled SIMULATED in the database.</span>
+        </div>
+    </div>
+
+    <form class="panel form-grid" method="post">
+        <div class="full-span">
+            <label for="measurementLocation">Test location / zone</label>
+            <input id="measurementLocation" name="location" placeholder="e.g. Library" required maxlength="100">
+        </div>
+
+        <div>
+            <label for="measurementLatency">Latency (ms)</label>
+            <input id="measurementLatency" type="number" name="latency_ms" min="0" step="0.01" placeholder="e.g. 42.00" required>
+            <small>Demo alert threshold: {{ limits.latency_ms }} ms</small>
+        </div>
+
+        <div>
+            <label for="measurementJitter">Jitter (ms)</label>
+            <input id="measurementJitter" type="number" name="jitter_ms" min="0" step="0.01" placeholder="e.g. 4.20" required>
+            <small>Demo alert threshold: {{ limits.jitter_ms }} ms</small>
+        </div>
+
+        <div>
+            <label for="measurementPacketLoss">Packet loss (%)</label>
+            <input id="measurementPacketLoss" type="number" name="packet_loss" min="0" max="100" step="0.01" placeholder="e.g. 0.50" required>
+            <small>Demo alert threshold: {{ limits.packet_loss }}%</small>
+        </div>
+
+        <div>
+            <label for="measurementDns">DNS response (ms)</label>
+            <input id="measurementDns" type="number" name="dns_ms" min="0" step="0.01" placeholder="e.g. 22.00" required>
+            <small>Demo alert threshold: {{ limits.dns_ms }} ms</small>
+        </div>
+
+        <div class="full-span">
+            <label for="measurementAvailability">Connectivity availability</label>
+            <select id="measurementAvailability" name="availability">
+                <option value="1">Available</option>
+                <option value="0">Unavailable</option>
+            </select>
+        </div>
+
+        <div class="full-span form-footer">
+            <small class="muted">Anomaly checks run immediately upon saving.</small>
+            <button class="btn primary" type="submit" data-loading-text="Saving reading...">
+                <span>Save reading and detect anomalies →</span>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

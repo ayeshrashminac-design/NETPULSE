@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Error · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="narrow">
+    <section class="panel error-card">
+        <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+        </div>
+        <div class="eyebrow">Something Went Wrong</div>
+        <h1>Unable to load this page</h1>
+        <p>{{ message }}</p>
+        <a class="btn primary" href="{{ url_for('auth.index') }}">Return home</a>
+    </section>
+</div>
+{% endblock %}

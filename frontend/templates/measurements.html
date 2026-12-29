@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Measurements · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">Historical Data</div>
+        <h1>Network measurements</h1>
+        <p class="muted">All entries are marked as simulated demonstration data.</p>
+    </div>
+
+    <div class="actions">
+        <a class="btn secondary" href="{{ url_for('admin.export_measurements') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export CSV</span>
+        </a>
+        <a class="btn primary" href="{{ url_for('admin.measurement') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add</span>
+        </a>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Location</th>
+                    <th>Latency</th>
+                    <th>Jitter</th>
+                    <th>Packet Loss</th>
+                    <th>DNS</th>
+                    <th>Availability</th>
+                    <th>Source</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td class="cell-num muted">#{{ r.measurement_id }}</td>
+                    <td class="cell-strong">{{ r.location_label }}</td>
+                    <td class="cell-num">{{ r.latency_ms }} ms</td>
+                    <td class="cell-num">{{ r.jitter_ms }} ms</td>
+                    <td class="cell-num">{{ r.packet_loss }}%</td>
+                    <td class="cell-num">{{ r.dns_ms }} ms</td>
+                    <td>{{ status_badge('Available' if r.availability else 'Unavailable') }}</td>
+                    <td><span class="tag">{{ r.source_label }}</span></td>
+                    <td class="cell-meta">{{ r.measured_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="empty large">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 3v18h18"/>
+                                <path d="M7 14l4-4 4 3 5-6"/>
+                            </svg>
+                        </div>
+                        <h3>No measurements found</h3>
+                        <p>Record a simulated measurement to populate historical metrics.</p>
+                        <a class="btn primary" href="{{ url_for('admin.measurement') }}">Add First Measurement</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

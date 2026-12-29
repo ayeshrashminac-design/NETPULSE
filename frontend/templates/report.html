@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Report an Issue · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="narrow wide report-page">
+    <div class="page-heading">
+        <div class="page-heading-copy">
+            <div class="eyebrow">NETPULSE / Student Issue Report</div>
+            <h1>What's <em>happening?</em></h1>
+            <p class="muted">
+                Describe your connectivity problem. Your report may be correlated
+                with a matching alert from the same location and time period.
+            </p>
+        </div>
+    </div>
+
+    <div class="report-info-banner">
+        <div>
+            <strong>Help improve network connectivity</strong>
+            <p>Provide accurate details about the issue and its location to help identify possible network problems.</p>
+        </div>
+        <div class="banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+        </div>
+    </div>
+
+    <form class="panel report-form" method="post">
+        <div class="report-form-heading">
+            <div class="eyebrow">Report Details</div>
+            <h2>Issue Information</h2>
+            <p class="muted">Complete the following fields to submit your report.</p>
+        </div>
+
+        <label for="reportLocation">Location</label>
+        <input
+            type="text"
+            id="reportLocation"
+            name="location"
+            placeholder="e.g. Library, Lecture Hall 02"
+            required
+        >
+
+        <label for="reportCategory">Issue Category</label>
+        <select id="reportCategory" name="category" required>
+            <option value="">Choose a category</option>
+            <option>Slow Internet</option>
+            <option>Frequent Disconnection</option>
+            <option>Weak Signal</option>
+            <option>Cannot Connect</option>
+            <option>Other</option>
+        </select>
+
+        <label for="reportDescription">Description</label>
+        <textarea
+            id="reportDescription"
+            name="description"
+            rows="5"
+            required
+            placeholder="Explain what happened and when you noticed it..."
+        ></textarea>
+
+        <div class="report-form-footer">
+            <small>Please provide clear and accurate information.</small>
+            <button class="btn primary" type="submit" data-loading-text="Submitting...">
+                <span>Submit Report →</span>
+            </button>
+        </div>
+    </form>
+
+    <div class="report-bottom-note">
+        <span>NETPULSE</span>
+        <p>Your report helps monitor and understand network connectivity issues.</p>
+    </div>
+</div>
+{% endblock %}

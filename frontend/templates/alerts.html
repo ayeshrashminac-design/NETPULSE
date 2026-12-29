@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Anomaly Alerts · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">Statistical / Rule-Based Detection</div>
+        <h1>Anomaly alerts</h1>
+        <p class="muted">Alerts are generated when a recorded value crosses a configured demonstration threshold.</p>
+    </div>
+    <div class="actions">
+        <span class="tag tabular">{{ rows|length }} Alert{{ '' if rows|length == 1 else 's' }}</span>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Location</th>
+                    <th>Metric Snapshot (L / J / PL / DNS)</th>
+                    <th>Explanation</th>
+                    <th>Detected</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in rows %}
+                <tr>
+                    <td class="cell-strong">{{ a.anomaly_type }}</td>
+                    <td>{{ status_badge(a.severity) }}</td>
+                    <td>{{ a.location_label }}</td>
+                    <td>
+                        <div class="snapshot-pills">
+                            <span>{{ a.latency_ms }} ms</span>
+                            <span>{{ a.jitter_ms }} ms</span>
+                            <span>{{ a.packet_loss }}%</span>
+                            <span>{{ a.dns_ms }} ms</span>
+                        </div>
+                    </td>
+                    <td class="cell-wrap">{{ a.description }}</td>
+                    <td class="cell-meta">{{ a.detected_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty large">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h3>No alerts generated</h3>
+                        <p>When simulated measurements exceed baseline or fallback limits, alerts will appear here.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

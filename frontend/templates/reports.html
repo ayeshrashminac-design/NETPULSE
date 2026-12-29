@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Student Reports · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">User-Reported Incidents</div>
+        <h1>Student reports</h1>
+        <p class="muted">Review reports and update their progress.</p>
+    </div>
+    <div class="actions">
+        <span class="tag tabular">{{ rows|length }} Report{{ '' if rows|length == 1 else 's' }}</span>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td class="cell-strong">{{ r.full_name }}</td>
+                    <td>{{ r.location_label }}</td>
+                    <td>{{ r.category }}</td>
+                    <td class="cell-wrap">{{ r.description }}</td>
+                    <td>{{ status_badge(r.status) }}</td>
+                    <td class="cell-meta">{{ r.created_at }}</td>
+                    <td>
+                        <form class="inline-form" method="post" action="{{ url_for('admin.update_report', report_id=r.report_id) }}">
+                            <select name="status" aria-label="Update status for report {{ r.report_id }}">
+                                <option {% if r.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option {% if r.status == 'Investigating' %}selected{% endif %}>Investigating</option>
+                                <option {% if r.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                            </select>
+                            <button class="btn tiny" type="submit" data-loading-text="Saving">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty large">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <h3>No student reports yet</h3>
+                        <p>Submitted campus connectivity reports will appear here for review.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

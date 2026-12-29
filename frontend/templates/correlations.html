@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% from 'partials/_status.html' import status_badge %}
+
+{% block title %}Correlations · NETPULSE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-heading-copy">
+        <div class="eyebrow">Incident Context</div>
+        <h1>Report–alert correlations</h1>
+        <p class="muted">A match is created when a student report and an anomaly alert share the same location and are within 24 hours.</p>
+    </div>
+    <div class="actions">
+        <span class="tag tabular">{{ rows|length }} Match{{ '' if rows|length == 1 else 'es' }}</span>
+    </div>
+</div>
+
+<section class="panel table-panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Report</th>
+                    <th>Location / Issue</th>
+                    <th>Related Alert</th>
+                    <th>Severity</th>
+                    <th>Matching Reason</th>
+                    <th>Matched At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in rows %}
+                <tr>
+                    <td class="cell-strong cell-num">#{{ c.report_id }}</td>
+                    <td>
+                        <div class="cell-strong">{{ c.location_label }}</div>
+                        <small class="muted">{{ c.category }}</small>
+                    </td>
+                    <td>{{ c.anomaly_type }}</td>
+                    <td>{{ status_badge(c.severity) }}</td>
+                    <td class="cell-wrap">{{ c.matching_reason }}</td>
+                    <td class="cell-meta">{{ c.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty large">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                        </div>
+                        <h3>No report–alert correlations yet</h3>
+                        <p>Create a measurement alert and submit a report for the same location within 24 hours.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="method-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+    </svg>
+    <div>
+        <b>Interpretation</b>
+        <p>
+            A correlation indicates a possible relationship, not proof that the alert caused
+            the reported issue. Administrators should review the evidence before drawing conclusions.
+        </p>
+    </div>
+</div>
+{% endblock %}
